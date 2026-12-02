@@ -239,7 +239,7 @@ class RepoMappingTests(unittest.TestCase):
                     f"    (h₁ : ∀ (x1 : ℝ), {lo} → x1 ≤ (1 : ℝ) → P x1)\n"
                     "    (h₂ : ∀ (x1 : ℝ), 0 < x1 → P x1) :\n    True := by trivial\n",
                     encoding="utf-8")
-            (cuts / "CutB.lean").write_text((cuts / "CutB.lean").read_text().replace(
+            (cuts / "CutB.lean").write_text((cuts / "CutB.lean").read_text(encoding="utf-8").replace(
                 "Unique wording", "Other wording"), encoding="utf-8")
             tasks = root / "tasks.json"
             tasks.write_text(json.dumps({"tasks": [
