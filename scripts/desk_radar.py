@@ -153,6 +153,7 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def _run(interval: int, rounds: int) -> None:
+    global last_max_at
     L("")
     L("=== RADAR START %s  pid=%d  interval=%ds rounds=%d ===" % (
         time.strftime("%Y-%m-%d %H:%M:%S"), os.getpid(), interval, rounds))

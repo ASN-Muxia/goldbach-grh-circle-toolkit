@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import subprocess
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -91,6 +92,30 @@ class DeskRadarCliTest(unittest.TestCase):
         self.assertEqual(proc.returncode, 2)
         self.assertIn("--interval must be positive", proc.stderr)
         self.assertNotIn("RADAR START", proc.stdout)
+
+    def test_single_round_run_does_not_raise_unbound_local(self) -> None:
+        """The default one-round path must report, not swallow, an UnboundLocalError."""
+        with tempfile.TemporaryDirectory() as tmp:
+            log_path = Path(tmp) / "radar.log"
+            logf = open(log_path, "w", encoding="utf-8", newline="\n")
+            old_get, old_task = desk_radar.get, desk_radar.task
+            desk_radar.logf = logf
+            desk_radar.get = lambda path, tries=6: {
+                "desk": {"activities": [{"at": 100, "kind": "released", "lemma_id": "L-test"}]},
+                "counts": {"open": 1, "accepted": 0},
+            }
+            desk_radar.task = lambda lid: None
+            try:
+                desk_radar._run(0, 1)
+            finally:
+                desk_radar.logf = None
+                logf.close()
+                desk_radar.get = old_get
+                desk_radar.task = old_task
+                desk_radar.last_max_at = 0
+            text = log_path.read_text(encoding="utf-8")
+            self.assertNotIn("EXC", text)
+            self.assertIn("RADAR END", text)
 
 
 if __name__ == "__main__":
