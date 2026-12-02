@@ -418,7 +418,7 @@ def build(root, include=DEFAULT_INCLUDE, commit=None):
         c = closure(mod)
         modules.append({
             "name": mod,
-            "path": str(paths[mod].resolve().relative_to(lean.parent)),
+            "path": paths[mod].resolve().relative_to(lean.parent).as_posix(),
             "bytes": len(texts[mod].encode()),
             "closure_modules": len(c),
             "closure_bytes": len(texts[mod].encode()) + sum(len(texts[x].encode()) for x in c),

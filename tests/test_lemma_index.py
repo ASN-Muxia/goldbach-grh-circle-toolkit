@@ -90,7 +90,7 @@ class LemmaIndexTests(unittest.TestCase):
 
     def test_names_lines_and_privacy(self):
         d = self.by_name["Bridge.psi_bound"]
-        src = (self.root / "lean/Conjectures/Goldbach/Bridge.lean").read_text().split("\n")
+        src = (self.root / "lean/Conjectures/Goldbach/Bridge.lean").read_text(encoding="utf-8").split("\n")
         self.assertTrue(src[d["line"] - 1].startswith("theorem psi_bound"))
         self.assertTrue(self.by_name["Bridge.helper"]["private"])
         self.assertIn("Bridge.after_section", self.by_name)
